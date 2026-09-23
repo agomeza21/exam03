@@ -1,4 +1,40 @@
 def shadow_merge(list1: list[int], list2: list[int]) -> list[int]:
-    for i in list2:
-        list1.append(i)
-    return (sorted(list1))
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            result.append(list1[i])
+            i = i + 1
+        else:
+            result.append(list2[j])
+            j = j + 1
+
+    while i < len(list1):
+        result.append(list1[i])
+        i = i + 1
+
+    while j < len(list2):
+        result.append(list2[j])
+        j = j + 1
+
+    return result
+
+
+if __name__ == "__main__":
+    # Prueba 1: Mezcla básica de dos listas ordenadas
+    print("Prueba 1:", shadow_merge([1, 3, 5], [2, 4, 6]))
+    # Esperado: [1, 2, 3, 4, 5, 6]
+
+    # Prueba 2: Listas de diferente tamaño y elementos repetidos
+    print("Prueba 2:", shadow_merge([1, 2, 2], [2, 3, 7, 8]))
+    # Esperado: [1, 2, 2, 2, 3, 7, 8]
+
+    # Prueba 3: Una lista vacía
+    print("Prueba 3:", shadow_merge([], [1, 2, 3]))
+    # Esperado: [1, 2, 3]
+
+    # Prueba 4: Ambas listas vacías
+    print("Prueba 4:", shadow_merge([], []))
+    # Esperado: []
