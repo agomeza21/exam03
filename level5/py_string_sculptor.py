@@ -13,5 +13,5 @@ def string_sculptor(text: str) -> str:
             count = count + 1
         else:
             result = result + char
-                
+
     return result
